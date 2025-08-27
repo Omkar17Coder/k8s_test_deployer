@@ -1,0 +1,27 @@
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: backup-job
+  namespace: test-monitoring
+  labels:
+    app: backup-job
+    component: scheduled
+spec:
+  schedule: "*/5 * * * *" 
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: backup-job
+            component: scheduled
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: backup
+            image: busybox
+            command: ["sh", "-c", "echo 'Sleeping  $(date)' && sleep 10 && echo 'sleep hogayi'"]
+            
